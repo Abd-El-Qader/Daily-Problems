@@ -1,6 +1,19 @@
 import random
 import sys
 
+## edge case
+EDGE_CASES = [
+    [1],  # n = 1
+    [0, 0, 0, 0],  # all zeros
+    [3, 3, 3, 3],  # all equal (ties!)
+    [1, 2, 3, 4, 5],  # sorted
+    [5, 4, 3, 2, 1],  # reverse sorted
+    [1, 1, 1, 1, 100],  # one huge at the end
+    [100, 1, 1, 1, 1],  # one huge at the start
+    [1, -1, 1, -1],  # negatives
+    [2, 1, 2, 1, 2],  # alternating
+]
+
 
 # ---------- building blocks ----------
 def rand_array(rng, n, lo=1, hi=10):
@@ -47,7 +60,9 @@ def rand_graph(rng, n, m, lo=1, hi=10):  # undirected, no self-loops/dupes
 def generate(seed):
     rng = random.Random(seed)  # local RNG → reproducible
     n = rng.randint(1, 6)  # TINY n
-    a = rand_array(rng, n, 0, 4)  # TINY values → many ties
+    a = (
+        EDGE_CASES[seed] if seed < len(EDGE_CASES) else rand_array(rng, n, 0, 4)
+    )  # TINY values → many ties
     return f"{n}\n{' '.join(map(str, a))}\n"
 
 
@@ -58,7 +73,7 @@ def generate_multi(seed):
     lines = [str(t)]
     for _ in range(t):
         n = rng.randint(1, 6)
-        a = rand_array(rng, n, 0, 4)
+        a = EDGE_CASES[seed] if seed < len(EDGE_CASES) else rand_array(rng, n, 0, 4)
         lines += [str(n), " ".join(map(str, a))]
     return "\n".join(lines) + "\n"
 
