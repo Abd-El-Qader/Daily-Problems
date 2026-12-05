@@ -33,14 +33,14 @@ def rand_tree(rng, n):  # node i attaches to a random earlier node
     return [(rng.randint(1, i - 1), i) for i in range(2, n + 1)]
 
 
-def rand_graph(rng, n, m, lo=1, hi=10):  # undirected, weighted, no self-loops/dupes
+def rand_graph(rng, n, m, lo=1, hi=10):  # undirected, no self-loops/dupes
     m = min(m, n * (n - 1) // 2)
     edges = set()
     while len(edges) < m:
         u, v = rng.randint(1, n), rng.randint(1, n)
         if u != v:
             edges.add((min(u, v), max(u, v)))
-    return [(u, v, rng.randint(lo, hi)) for u, v in edges]
+    return [(u, v) for u, v in edges]
 
 
 # ---------- the case you must edit per problem ----------
@@ -63,6 +63,5 @@ def generate_multi(seed):
     return "\n".join(lines) + "\n"
 
 
-if __name__ == "__main__":
-    seed = int(sys.argv[1]) if len(sys.argv) > 1 else random.randrange(10**9)
-    print(generate_multi(seed), end="")
+seed = int(sys.argv[1]) if len(sys.argv) > 1 else random.randrange(10**9)
+print(generate(seed), end="")
