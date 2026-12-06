@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from checker import check
+# from checker import check
 from gen import generate, generate_multi
 
 
