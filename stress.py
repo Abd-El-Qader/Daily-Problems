@@ -54,8 +54,8 @@ def main():
     fast, slow = build_cmd(args.fast), build_cmd(args.slow)
 
     for seed in range(args.start, args.start + args.tests):
-        # inp = generate(seed) # for single test cases
-        inp = generate_multi(seed)  # choice generate function in gen.py
+        inp = generate(seed) # for single test cases
+        # inp = generate_multi(seed)  # choice generate function in gen.py
 
         # for many valid outputs (implement check function in checker.py, and check EDGE_CASES)
         """
