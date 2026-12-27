@@ -34,7 +34,7 @@ different platforms and topics to sharpen my problem-solving and implementation 
 | Month 2 | 22 | 50 | 12 | 62 |
 | **Total** | **52** | **104** | **38** | **142** |
 
-> Updated as new problems are solved. 🏃‍♂️
+> Updated as new problems are solved.
 
 ---
 
